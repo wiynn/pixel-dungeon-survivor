@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Dungeon Survivor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="game" aria-label="Game view"></canvas>
+
+  <!-- Text inside [data-px] elements is redrawn in the pixel font by ui.js. -->
+  <div id="hud" hidden>
+    <div class="bar xp"><i id="xp-fill"></i></div>
+    <div class="hud-left">
+      <div class="bar hp"><i id="hp-fill"></i><span id="hp-text"></span></div>
+      <div class="row"><div class="bar dash"><i id="dash-fill"></i></div><span data-px>Dash</span></div>
+      <span id="level"></span>
+    </div>
+    <div class="hud-mid"><span id="wave"></span><span id="left"></span></div>
+    <div class="hud-right"><span id="score"></span><span id="best"></span></div>
+    <div id="banner" hidden><span id="banner-title"></span><span id="banner-sub"></span></div>
+    <div id="boss" hidden><span data-px>King Slime</span><div class="bar"><i id="boss-fill"></i></div></div>
+    <span id="auto" data-px hidden>Auto-fire</span>
+  </div>
+
+  <section class="screen" data-screen="menu" hidden>
+    <h1><span data-px>Pixel Dungeon</span><span class="red" data-px>Survivor</span></h1>
+    <div id="cast"></div>
+    <button data-action="start" data-px>Start game</button>
+    <button data-action="mute" data-px>Sound: on</button>
+    <p data-px>WASD move   Mouse aim + shoot</p>
+    <p data-px>Space dash   F auto-fire   P pause</p>
+    <p class="cyan" id="menu-best"></p>
+  </section>
+
+  <section class="screen" data-screen="paused" hidden>
+    <h2 data-px>Paused</h2>
+    <button data-action="resume" data-px>Resume</button>
+    <button data-action="start" data-px>Restart</button>
+    <button data-action="auto" data-px>Auto-fire: off</button>
+    <button data-action="mute" data-px>Sound: on</button>
+    <button data-action="menu" data-px>Quit to title</button>
+  </section>
+
+  <section class="screen" data-screen="levelup" hidden>
+    <h2 class="cyan" data-px>Level up!</h2>
+    <div id="cards"></div>
+    <p class="grey" data-px>Click a card or press 1-3</p>
+  </section>
+
+  <section class="screen" data-screen="gameover" hidden>
+    <h1 class="red" data-px>Game over</h1>
+    <h2 id="final-score"></h2>
+    <p id="final-stats"></p>
+    <p id="final-best"></p>
+    <button data-action="start" data-px>Restart</button>
+    <button data-action="menu" data-px>Title screen</button>
+  </section>
+
+  <!-- Removed by main.js. Stays visible if the modules or WebGL2 cannot load. -->
+  <p id="notice">Loading... If this message stays, open the game through a local web server
+    (for example VS Code Live Server) in a browser with WebGL2. See README.md.</p>
+</body>
+</html>
