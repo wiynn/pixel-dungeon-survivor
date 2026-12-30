@@ -137,9 +137,12 @@ A current version of Chrome, Edge, Firefox or Safari with WebGL2 is required.
 
 ## Credits
 
+- **Developer:** Guelitone Wayne Mocorro
+- **Course:** CCC181
 - Created for university **Lab 3**.
 - Developed with the help of Claude Code, an AI coding assistant.
 - The font follows the classic 5x7 LCD character set. All other artwork and all sounds are original and made in code.
+
 
 ## Future Improvements
 
